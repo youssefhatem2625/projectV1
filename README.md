@@ -1,6 +1,8 @@
 # Gaya Loop
 ### _Closing the Loop for a Cleaner, More Sustainable Future_
 
+🌐 **Live Website:** [https://client-ten-sigma-80.vercel.app](https://client-ten-sigma-80.vercel.app)
+
 ---
 
 ## Team Members
@@ -85,7 +87,22 @@ The website presents this process through an easy-to-use interface where users c
 ### Highlights
 - **Public Landing & Auth:** Landing page (`HomePage`), registration/login with animated 6-digit Email OTP verification & password reset (`EmailJS`), `404` page, Bilingual `EN / AR` (`RTL`), and Dark Mode.
 - **Customer Portal:** Overview dashboard, Schedule Pickup with interactive Map pin & CO2 estimator, Smart Bin Requests with quantity selector & snapshot pricing, Live 5-stage Pickup Timeline & History with Reschedule/Cancel, Rewards catalog (`ECO-XXXXXX` vouchers), Notifications Bell, and Profile settings.
-- **Admin Console:** Isolated admin auth (`/eco-ctrl-74x`), Analytics Dashboard (`7d` / `30d` / `12m` + printable PDF report), Pickup Assignment/Completion/ECO Points awarding & CSV export, Bin Requests approval & live bin/kg pricing controls, and CRUD management for Users, Drivers, Factories, and Smart Bins.
+- **Admin Console:** Isolated admin portal (`/gaya-ops-ctrl-9m2x`, SHA-256 route-verified), Analytics Dashboard (`7d` / `30d` / `12m` + printable PDF report), Pickup Assignment/Completion/ECO Points awarding & CSV export, Bin Requests approval & live bin/kg pricing controls, and CRUD management for Users, Drivers, Factories, and Smart Bins.
+
+---
+
+## Admin Portal — How to Access & Use
+
+The Admin Console is isolated from the public customer routes so regular visitors cannot discover or load admin UI bundles.
+
+- **Admin Portal URL:** [`/gaya-ops-ctrl-9m2x`](https://client-ten-sigma-80.vercel.app/gaya-ops-ctrl-9m2x) (verified client-side via SHA-256 path digest `VITE_ADMIN_PATH_HASH` and lazy-loaded via `OpsConsoleRoutes`)
+- **Local Admin Credentials:** Configure `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `server/.env`, then run `npm run seed` inside `server/` to create the admin account.
+- **What You Can Do Inside the Admin Portal:**
+  1. **Analytics Dashboard (`/admin/dashboard`):** View live KPIs (users, pickups, revenue, active drivers, pending requests), `7d` / `30d` / `12m` revenue trends, waste breakdown, and export a printable A4 PDF report.
+  2. **Pickup Requests (`/admin/pickups`):** Filter & search requests, update the `$/kg` pickup rate for new completions, assign active drivers & recycling factories, mark pickups `Completed` (auto-calculating revenue & CO₂ saved), award `ECO` points (`10–5000`), and export `pickups.csv`.
+  3. **Bin Requests (`/admin/bin-requests`):** Manage `Small`, `Medium`, `Large`, and `Smart` bin unit prices (new requests only, freezing legacy orders), inspect delivery locations on the map, and approve/reject/deliver requests.
+  4. **Operations Management (`/admin/users`, `/admin/drivers`, `/admin/factories`, `/admin/bins`):** Manage customers, drivers, recycling factories, and smart bins.
+  5. **Bilingual & Theme Controls:** Switch between `EN / AR` (`RTL` support) and `Light / Dark` mode anytime from the sidebar.
 
 ### 1. Server Setup
 ```bash
